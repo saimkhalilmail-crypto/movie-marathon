@@ -3,7 +3,8 @@
 # Work in order: Level 1 first, then 2, 3, 4, 5. Run "python check.py" any time.
 #
 # My plan:
-#
+# Ok so I know that the theater is a martix and if I look at the chart I'll
+# be able to see which has 'O' which means open and save it. 
 
 from data import CHART, EVENTS, SHOWS
 
@@ -11,7 +12,12 @@ from data import CHART, EVENTS, SHOWS
 # -------- Level 1 --------
 # Every open seat, as a list of (row, seat).
 def open_seats(chart):
-    return None
+    open_seats_list = []
+    for rN, r in enumerate(chart, start=1):
+        for cN, c in enumerate(r, start=1):
+            if c == 'O':
+                open_seats_list.append((rN, cN))
+    return open_seats_list
 
 
 # -------- Level 2 --------
