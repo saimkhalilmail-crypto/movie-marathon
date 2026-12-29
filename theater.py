@@ -44,7 +44,25 @@ def all_spots(chart, size):
 # The (row, seat) of the leftmost seat of the best spot, or None.
 # The README has the space rule, the distance rule and the tie rules.
 def best_spot(chart, size):
-    return None
+    best_spot = None
+    best_dist = None
+    for rN, r in enumerate(chart, start=1):
+        for cN in range(len(r) - size + 1):
+           if(cN > 0 and r[cN - 1] == 'X' or cN + size < len(r) and r[cN + size] == 'X'): # If not possible seat skip
+               continue
+           group = r[cN : cN + size]
+           # Check if the seats in the group are all open
+           if any(seat == 'X' for seat in group):
+               continue
+           
+           midR = (len(chart) + 1) / 2
+           midC = (len(r) + 1) / 2
+           group_mid = (cN + 1) + (size - 1) / 2
+           distance = abs(rN - midR) + abs(group_mid - midC)
+           if best_dist is None or distance < best_dist or distance == best_dist and rN > best_spot[0]:
+                best_spot = (rN, cN + 1)
+                best_dist = distance
+    return best_spot
 
 
 # -------- Level 4 --------
